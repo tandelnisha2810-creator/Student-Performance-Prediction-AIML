@@ -113,61 +113,137 @@ theme = st.sidebar.radio(
 # ==================================================
 
 if theme == "Dark":
-
     bg = "#0E1117"
     card = "#1E293B"
     text = "#F8FAFC"
     muted = "#CBD5E1"
-
+    border = "#475569"
+    input_bg = "#263449"
 else:
-
     bg = "#F5F7FB"
     card = "#FFFFFF"
     text = "#172554"
     muted = "#64748B"
+    border = "#D8E0EA"
+    input_bg = "#FFFFFF"
 
+# Theme-aware CSS: keeps text, labels, metrics and form controls readable
+# in both Light and Dark modes.
 st.markdown(
     f"""
     <style>
-
-    .stApp {{
-        background-color: {bg};
-        color: {text};
+    /* Main application background and default text */
+    .stApp,
+    [data-testid="stAppViewContainer"],
+    [data-testid="stMain"] {{
+        background-color: {bg} !important;
+        color: {text} !important;
     }}
 
-    [data-testid="stSidebar"] {{
-        background-color: {card};
+    /* Main content text */
+    [data-testid="stMarkdownContainer"],
+    [data-testid="stMarkdownContainer"] p,
+    [data-testid="stMarkdownContainer"] li,
+    [data-testid="stMarkdownContainer"] span,
+    .stText,
+    .stCaption,
+    label,
+    .stRadio label,
+    .stSelectbox label,
+    .stSlider label,
+    .stNumberInput label,
+    [data-testid="stWidgetLabel"] p {{
+        color: {text} !important;
     }}
 
+    /* Headings */
+    h1, h2, h3, h4, h5, h6,
+    [data-testid="stHeader"] {{
+        color: {text} !important;
+    }}
+
+    /* Sidebar */
+    [data-testid="stSidebar"],
+    [data-testid="stSidebar"] > div {{
+        background-color: {card} !important;
+    }}
+    [data-testid="stSidebar"] * {{
+        color: {text} !important;
+    }}
+
+    /* Metric cards */
     [data-testid="stMetric"] {{
-        background-color: {card};
+        background-color: {card} !important;
         padding: 18px;
         border-radius: 12px;
-        border: 1px solid #64748B33;
+        border: 1px solid {border} !important;
+    }}
+    [data-testid="stMetricLabel"],
+    [data-testid="stMetricLabel"] p {{
+        color: {muted} !important;
+    }}
+    [data-testid="stMetricValue"],
+    [data-testid="stMetricValue"] div {{
+        color: {text} !important;
+    }}
+    [data-testid="stMetricDelta"] {{
+        color: {muted} !important;
     }}
 
-    .main-title {{
-        font-size: 34px;
-        font-weight: 800;
-        color: {text};
+    /* Select boxes, number inputs and text inputs */
+    div[data-baseweb="select"] > div,
+    div[data-baseweb="input"] > div,
+    div[data-baseweb="textarea"] > div {{
+        background-color: {input_bg} !important;
+        border-color: {border} !important;
+    }}
+    div[data-baseweb="select"] *,
+    div[data-baseweb="input"] input,
+    div[data-baseweb="textarea"] textarea {{
+        color: {text} !important;
     }}
 
-    .subtitle {{
-        color: {muted};
-        font-size: 15px;
+    /* Form container */
+    div[data-testid="stForm"] {{
+        background-color: {card} !important;
+        border-radius: 12px;
+        border: 1px solid {border} !important;
+        padding: 15px;
     }}
 
-    div.stButton > button {{
+    /* Buttons */
+    div.stButton > button,
+    div.stFormSubmitButton > button {{
         border-radius: 10px;
         font-weight: 600;
     }}
 
-    div[data-testid="stForm"] {{
-        border-radius: 12px;
-        border: 1px solid #64748B55;
-        padding: 15px;
+    /* Info, success, warning and error messages */
+    [data-testid="stAlert"] {{
+        border-radius: 10px;
     }}
 
+    /* Dataframe/table text */
+    [data-testid="stDataFrame"],
+    [data-testid="stTable"] {{
+        color: {text} !important;
+    }}
+
+    /* Page title and subtitle */
+    .main-title {{
+        font-size: 34px;
+        font-weight: 800;
+        color: {text} !important;
+    }}
+    .subtitle {{
+        color: {muted} !important;
+        font-size: 15px;
+    }}
+
+    /* Dividers */
+    hr {{
+        border-color: {border} !important;
+    }}
     </style>
     """,
     unsafe_allow_html=True
